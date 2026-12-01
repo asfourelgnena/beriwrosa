@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>لعبة الذاكرة - بيري وروزة</title>
-<link rel="icon" href="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj">
+<title>لعبة الذاكرة</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
@@ -15,10 +14,10 @@ body{
   padding:14px 10px 30px;
 }
 .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.hd img{width:52px;height:52px;border-radius:50%;border:3px solid #ffb703}
+.hd .star{width:44px;height:44px}
 .hd h1{font-size:1.35rem;color:#22315b}
 .hd h1 span{color:#e75480}
-.sub{color:#7a6845;font-size:.85rem;margin-bottom:12px}
+.sub{color:#7a6845;font-size:.85rem;margin-bottom:12px;text-align:center}
 .stats{display:flex;gap:10px;margin-bottom:14px}
 .stat{background:#fff;border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:700;box-shadow:0 2px 6px rgba(59,42,20,.12)}
 .stat b{color:#e75480}
@@ -45,31 +44,37 @@ body{
   background:linear-gradient(135deg,#ff8fa3,#ffb703);
   border:3px solid #fff;
 }
-.face.back img{width:62%;height:62%;object-fit:cover;border-radius:50%;border:3px solid #fff;opacity:.95}
-.face.front{transform:rotateY(180deg);border:3px solid #fff;background:#fff}
-.face.front img{width:100%;height:100%;object-fit:cover}
+.face.back svg{width:52%;height:52%}
+.face.front{transform:rotateY(180deg);border:3px solid #fff}
+.face.front svg{width:100%;height:100%}
 .card.matched{pointer-events:none}
 .card.matched .face.front{border-color:#35c4b5;box-shadow:0 0 0 3px #35c4b5,0 3px 10px rgba(53,196,181,.4)}
-.win{
+.overlay{
   display:none;position:fixed;inset:0;background:rgba(34,49,91,.55);
   align-items:center;justify-content:center;z-index:20;padding:20px;
 }
-.win.open{display:flex}
-.win .box{
+.overlay.open{display:flex}
+.overlay .box{
   background:#fff;border-radius:24px;padding:28px 24px;text-align:center;
   max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3);
   animation:pop .4s cubic-bezier(.4,1.6,.6,1);
 }
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.win img{width:80px;height:80px;border-radius:50%;border:4px solid #ffb703;margin-bottom:10px}
-.win h2{color:#22315b;font-size:1.4rem;margin-bottom:6px}
-.win p{color:#7a6845;font-size:.95rem;margin-bottom:16px}
-.win button{
+.overlay .box .big-star{width:64px;height:64px;margin-bottom:8px}
+.overlay h2{color:#22315b;font-size:1.4rem;margin-bottom:6px}
+.overlay p{color:#7a6845;font-size:.95rem;margin-bottom:16px}
+.overlay input{
+  width:100%;border:2px solid #ffd166;border-radius:14px;padding:12px 14px;
+  font-size:1.05rem;font-family:inherit;text-align:center;color:#3b2a14;
+  margin-bottom:14px;outline:none;background:#fffdf5;
+}
+.overlay input:focus{border-color:#e75480}
+.overlay button{
   background:#e75480;color:#fff;border:0;border-radius:999px;
   padding:12px 30px;font-size:1rem;font-weight:700;cursor:pointer;
   font-family:inherit;box-shadow:0 4px 12px rgba(231,84,128,.4);
 }
-.win button:active{transform:scale(.96)}
+.overlay button:active{transform:scale(.96)}
 .again{
   margin-top:16px;background:#fff;color:#22315b;border:2px solid #22315b;
   border-radius:999px;padding:9px 26px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;
@@ -82,10 +87,10 @@ body{
 <body>
 
 <div class="hd">
-  <img src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <svg class="star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e75480" stroke-width="1.2" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
   <h1>لعبة <span>الذاكرة</span></h1>
 </div>
-<div class="sub">افتح كارتين ودور على الصورتين المتشابهتين من حلقات بيري وروزة</div>
+<div class="sub">افتح كارتين ودور على الصورتين المتشابهتين</div>
 
 <div class="stats">
   <div class="stat">المحاولات: <b id="tries">0</b></div>
@@ -96,32 +101,55 @@ body{
 
 <button class="again" id="again">العب تاني</button>
 
-<div class="win" id="win">
+<!-- start overlay: ask the player's name (kept only in this page's memory) -->
+<div class="overlay open" id="start">
   <div class="box">
-    <img src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
-    <h2>برافو عليك! <svg width="24" height="24" viewBox="0 0 24 24" style="vertical-align:-4px"><path fill="#ffb703" stroke="#e75480" stroke-width="1" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></h2>
+    <svg class="big-star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e75480" stroke-width="1" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    <h2>أهلا بيك في لعبة الذاكرة!</h2>
+    <p>اكتب اسمك عشان نلعب ونحتفل بيك لما تكسب</p>
+    <input id="name-input" type="text" maxlength="20" placeholder="اسمك إيه؟" autocomplete="off">
+    <button id="start-btn">يلا نلعب</button>
+  </div>
+</div>
+
+<!-- win overlay -->
+<div class="overlay" id="win">
+  <div class="box">
+    <svg class="big-star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e75480" stroke-width="1" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    <h2 id="win-title">برافو عليك!</h2>
     <p id="win-msg">خلصت اللعبة</p>
     <button id="play-again">العب تاني</button>
   </div>
 </div>
 
 <script>
-// Card faces: real scenes from the Bery & Roza channel videos
+// Card faces: original inline-SVG pictures drawn for this game (no external art)
+var ART = {
+cat: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffe5ec"/><path d="M28 38 L33 12 L50 30 Z" fill="#f4a261"/><path d="M72 38 L67 12 L50 30 Z" fill="#f4a261"/><path d="M32 34 L35 19 L45 29 Z" fill="#ffb4a2"/><path d="M68 34 L65 19 L55 29 Z" fill="#ffb4a2"/><circle cx="50" cy="58" r="27" fill="#f4a261"/><circle cx="40" cy="54" r="4.5" fill="#22315b"/><circle cx="60" cy="54" r="4.5" fill="#22315b"/><circle cx="41.5" cy="52.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="52.5" r="1.4" fill="#fff"/><path d="M46 64 L54 64 L50 69 Z" fill="#e75480"/><path d="M50 69 Q50 73 45 73 M50 69 Q50 73 55 73" stroke="#22315b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 58 L34 61 M21 66 L34 65 M80 58 L66 61 M79 66 L66 65" stroke="#8d6b4a" stroke-width="1.5" stroke-linecap="round"/></svg>',
+bunny: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e8f7ff"/><ellipse cx="38" cy="22" rx="8" ry="19" fill="#cdb4f0"/><ellipse cx="62" cy="22" rx="8" ry="19" fill="#cdb4f0"/><ellipse cx="38" cy="24" rx="4" ry="13" fill="#ffc8dd"/><ellipse cx="62" cy="24" rx="4" ry="13" fill="#ffc8dd"/><circle cx="50" cy="60" r="26" fill="#cdb4f0"/><circle cx="41" cy="56" r="4.5" fill="#22315b"/><circle cx="59" cy="56" r="4.5" fill="#22315b"/><circle cx="42.5" cy="54.5" r="1.4" fill="#fff"/><circle cx="60.5" cy="54.5" r="1.4" fill="#fff"/><ellipse cx="50" cy="65" rx="4" ry="3" fill="#e75480"/><rect x="46" y="68" width="8" height="7" rx="2" fill="#fff" stroke="#22315b" stroke-width="1"/><line x1="50" y1="68" x2="50" y2="75" stroke="#22315b" stroke-width="1"/><circle cx="34" cy="64" r="4" fill="#ffc8dd" opacity=".8"/><circle cx="66" cy="64" r="4" fill="#ffc8dd" opacity=".8"/></svg>',
+apple: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fff3c4"/><path d="M50 36 C32 30 22 46 27 62 C32 78 43 84 50 79 C57 84 68 78 73 62 C78 46 68 30 50 36 Z" fill="#e63946"/><ellipse cx="40" cy="52" rx="6" ry="9" fill="#ff6b7a" opacity=".7"/><path d="M50 34 Q51 26 47 21" stroke="#6b4a2b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M51 27 Q60 16 71 22 Q64 33 51 27 Z" fill="#2a9d5c"/></svg>',
+orange: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e0f4ea"/><circle cx="50" cy="56" r="27" fill="#ff9f1c"/><circle cx="42" cy="48" r="7" fill="#ffbf69" opacity=".8"/><circle cx="60" cy="62" r="2.2" fill="#e07b00"/><circle cx="44" cy="66" r="2.2" fill="#e07b00"/><circle cx="56" cy="48" r="2.2" fill="#e07b00"/><path d="M50 29 Q50 22 46 18" stroke="#6b4a2b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M51 24 Q61 13 72 19 Q65 31 51 24 Z" fill="#2a9d5c"/></svg>',
+sun: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e8f7ff"/><g stroke="#ffb703" stroke-width="5" stroke-linecap="round"><line x1="50" y1="8" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="92"/><line x1="8" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="92" y2="50"/><line x1="20" y1="20" x2="29" y2="29"/><line x1="71" y1="71" x2="80" y2="80"/><line x1="80" y1="20" x2="71" y2="29"/><line x1="29" y1="71" x2="20" y2="80"/></g><circle cx="50" cy="50" r="21" fill="#ffd166"/><circle cx="43" cy="46" r="3.2" fill="#22315b"/><circle cx="57" cy="46" r="3.2" fill="#22315b"/><path d="M41 55 Q50 63 59 55" stroke="#22315b" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="37" cy="53" r="3.5" fill="#ffb4a2" opacity=".8"/><circle cx="63" cy="53" r="3.5" fill="#ffb4a2" opacity=".8"/></svg>',
+flower: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f3e8ff"/><path d="M50 62 Q48 76 47 88" stroke="#2a9d5c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 76 Q36 72 33 62 Q46 64 48 76 Z" fill="#2a9d5c"/><g fill="#ff8fa3"><circle cx="50" cy="30" r="11"/><circle cx="66" cy="40" r="11"/><circle cx="60" cy="58" r="11"/><circle cx="40" cy="58" r="11"/><circle cx="34" cy="40" r="11"/></g><circle cx="50" cy="44" r="11" fill="#ffd166"/><circle cx="46" cy="42" r="2" fill="#b08900"/><circle cx="54" cy="42" r="2" fill="#b08900"/><path d="M45 47 Q50 51 55 47" stroke="#b08900" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'
+};
 var FACES = [
-  {img:'https://i.ytimg.com/vi/bqiSY_9TuBU/hqdefault.jpg', name:'نور نونو'},
-  {img:'https://i.ytimg.com/vi/Xri2bdS1-V4/hqdefault.jpg', name:'لولو القمر الصغير'},
-  {img:'https://i.ytimg.com/vi/T-v7R7VQ5zY/hqdefault.jpg', name:'غطاء الغيمة'},
-  {img:'https://i.ytimg.com/vi/LKvJU2ewyhA/hqdefault.jpg', name:'لغز مع جدو'},
-  {img:'https://i.ytimg.com/vi/qXAadwthvos/hqdefault.jpg', name:'لغز جديد'},
-  {img:'https://i.ytimg.com/vi/nSppbN5oDq0/hqdefault.jpg', name:'فزورة'}
+  {art:ART.cat, name:'القطة'},
+  {art:ART.bunny, name:'الأرنب'},
+  {art:ART.apple, name:'التفاحة'},
+  {art:ART.orange, name:'البرتقالة'},
+  {art:ART.sun, name:'الشمس'},
+  {art:ART.flower, name:'الوردة'}
 ];
-var BACK = 'https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj';
+// neutral card back: a star
+var BACK_SVG = '<svg viewBox="0 0 24 24"><path fill="#fff" opacity=".95" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
 
 var board = document.getElementById('board');
 var triesEl = document.getElementById('tries');
 var foundEl = document.getElementById('found');
 var winEl = document.getElementById('win');
+var startEl = document.getElementById('start');
 var first = null, lock = false, tries = 0, found = 0;
+var playerName = ''; // stays in this page only: never stored, never sent
 
 // tiny sounds, generated in the browser (no files, no trackers)
 var actx = null;
@@ -156,8 +184,8 @@ function build(){
     var c = document.createElement('button');
     c.className='card'; c.setAttribute('aria-label','كارت مقلوب');
     c.innerHTML = '<div class="in">'+
-      '<div class="face back"><img src="'+BACK+'" alt=""></div>'+
-      '<div class="face front"><img src="'+f.img+'" alt="'+f.name+'"></div>'+
+      '<div class="face back">'+BACK_SVG+'</div>'+
+      '<div class="face front">'+f.art+'</div>'+
       '</div>';
     c._face = f;
     c.addEventListener('click', function(){ flip(c); });
@@ -192,6 +220,8 @@ function flip(c){
 }
 
 function winGame(){
+  document.getElementById('win-title').textContent =
+    'برافو يا ' + (playerName || 'بطل') + '!';
   document.getElementById('win-msg').textContent =
     'لقيت كل الصور في ' + tries + ' محاولة!';
   setTimeout(function(){
@@ -217,6 +247,17 @@ function confetti(){
   }
 }
 
+function startGame(){
+  var v = document.getElementById('name-input').value.trim();
+  playerName = v.slice(0, 20); // memory only
+  startEl.classList.remove('open');
+  build();
+  sndMatch();
+}
+document.getElementById('start-btn').addEventListener('click', startGame);
+document.getElementById('name-input').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') startGame();
+});
 document.getElementById('play-again').addEventListener('click', function(){
   winEl.classList.remove('open'); build();
 });

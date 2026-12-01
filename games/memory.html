@@ -44,7 +44,10 @@ body{
   background:linear-gradient(135deg,#ff8fa3,#ffb703);
   border:3px solid #fff;
 }
-.face.back svg{width:52%;height:52%}
+.face.back img.back-logo{width:64%;height:64%;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+img.logo{border-radius:50%;object-fit:cover}
+.hd img.star{width:44px;height:44px;border:2px solid #ffb703}
+.overlay img.big-star{width:64px;height:64px;border:3px solid #ffb703}
 .face.front{transform:rotateY(180deg);border:3px solid #fff}
 .face.front svg{width:100%;height:100%}
 .card.matched{pointer-events:none}
@@ -87,7 +90,7 @@ body{
 <body>
 
 <div class="hd">
-  <svg class="star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e75480" stroke-width="1.2" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+  <img class="star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
   <h1>لعبة <span>الذاكرة</span></h1>
 </div>
 <div class="sub">افتح كارتين ودور على الصورتين المتشابهتين</div>
@@ -104,7 +107,7 @@ body{
 <!-- start overlay: ask the player's name (kept only in this page's memory) -->
 <div class="overlay open" id="start">
   <div class="box">
-    <svg class="big-star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e75480" stroke-width="1" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
     <h2>أهلا بيك في لعبة الذاكرة!</h2>
     <p>اكتب اسمك عشان نلعب ونحتفل بيك لما تكسب</p>
     <input id="name-input" type="text" maxlength="20" placeholder="اسمك إيه؟" autocomplete="off">
@@ -115,7 +118,7 @@ body{
 <!-- win overlay -->
 <div class="overlay" id="win">
   <div class="box">
-    <svg class="big-star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e75480" stroke-width="1" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
     <h2 id="win-title">برافو عليك!</h2>
     <p id="win-msg">خلصت اللعبة</p>
     <button id="play-again">العب تاني</button>
@@ -140,8 +143,8 @@ var FACES = [
   {art:ART.sun, name:'الشمس'},
   {art:ART.flower, name:'الوردة'}
 ];
-// neutral card back: a star
-var BACK_SVG = '<svg viewBox="0 0 24 24"><path fill="#fff" opacity=".95" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+// card back: the channel avatar, as the user asked
+var BACK_IMG = 'https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj';
 
 var board = document.getElementById('board');
 var triesEl = document.getElementById('tries');
@@ -184,7 +187,7 @@ function build(){
     var c = document.createElement('button');
     c.className='card'; c.setAttribute('aria-label','كارت مقلوب');
     c.innerHTML = '<div class="in">'+
-      '<div class="face back">'+BACK_SVG+'</div>'+
+      '<div class="face back"><img class="back-logo" src="'+BACK_IMG+'" alt=""></div>'+
       '<div class="face front">'+f.art+'</div>'+
       '</div>';
     c._face = f;

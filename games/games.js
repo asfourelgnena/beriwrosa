@@ -4,5 +4,5 @@ var GAMES = [
   {id:'block', n:'لعبة البلوكات', ic:'🧱', c:'g3', href:'blocks.html', live:true, d:'١٠ مستويات وقلوب'},
   {id:'runner', n:'لعبة الجري', ic:'🏃', c:'g4', href:'runner.html', live:true, d:'١٠ مستويات وقلوب'},
   {id:'jigsaw', n:'الصور المقطعة', ic:'🧩', c:'g5', href:'jigsaw.html', live:true, d:'١٠ مستويات وقلوب'},
-  {id:'coloring', n:'لعبة التلوين', ic:'🎨', c:'g6', d:'قريبا'}
+  {id:'coloring', n:'لعبة التلوين', ic:'🎨', c:'g6', href:'coloring.html', live:true, d:'٥ رسومات'}
 ];

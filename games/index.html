@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملعب بيري وروزة | ألعاب للأطفال</title>
+<meta name="description" content="ألعاب بسيطة وآمنة للأطفال من قناة بيري وروزة. من غير تسجيل ومن غير ما نحفظ أي بيانات.">
+<link rel="icon" href="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#bfe9ff,#fff3c4);min-height:100vh;color:#3b2a14;padding:16px 12px 30px}
+.top{max-width:1000px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{width:56px;height:56px;border-radius:50%;border:3px solid #ffb703}
+.top h1{font-size:1.6rem;color:#22315b}.top h1 span{color:#e75480}
+.top a.home{margin-inline-start:auto;font-weight:800;color:#22315b;text-decoration:none;background:#fff;border:2px solid #ffd166;padding:7px 16px;border-radius:999px;font-size:.85rem}
+.lead{max-width:1000px;margin:0 auto 14px;color:#7a6845;font-size:.95rem}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.big .gcards{grid-template-columns:repeat(2,1fr)}
+.big .gcard{padding:22px 10px 16px;font-size:1.05rem}.big .gcard .ic{font-size:3rem}
+
+/* ---- hub / promo blocks (shared) ---- */
+.hublink{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#22315b;font-weight:800;font-size:.85rem;padding:7px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(34,49,91,.15);text-decoration:none;margin-bottom:10px;border:2px solid #ffd166}
+.hublink:hover{background:#fff7dc}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:1360px;margin:0 auto;gap:22px}
+.center{display:flex;flex-direction:column;align-items:center;min-width:0}
+.side{display:none;flex-direction:column;gap:14px}
+.below{width:100%;max-width:560px;margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
+.blk{background:rgba(255,255,255,.78);border-radius:22px;padding:14px;box-shadow:0 4px 14px rgba(34,49,91,.1)}
+.blk h3{font-size:1.02rem;color:#22315b;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.blk h3 i{font-style:normal}
+.gcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 10px;border-radius:18px;text-decoration:none;color:#22315b;font-weight:800;font-size:.92rem;text-align:center;border:3px solid #fff;box-shadow:0 3px 10px rgba(34,49,91,.14);transition:transform .15s}
+.gcard .ic{font-size:2.1rem;line-height:1.1}
+.gcard small{font-weight:700;font-size:.72rem;color:#5b5440}
+.gcard.live:hover{transform:translateY(-3px) rotate(-1deg)}
+.gcard.soon{opacity:.8;cursor:default}
+.gcard .tag{position:absolute;top:-8px;inset-inline-start:8px;background:#22315b;color:#fff;font-size:.66rem;padding:2px 10px;border-radius:999px;font-weight:800}
+.gcard.live .tag{background:#35c4b5}
+.gcard.here{outline:3px dashed #e75480;outline-offset:2px}
+.g1{background:linear-gradient(145deg,#ffe0e9,#ffc2d4)}.g2{background:linear-gradient(145deg,#d9f2ff,#b6e3fb)}.g3{background:linear-gradient(145deg,#e4f8ec,#bdeccf)}
+.g4{background:linear-gradient(145deg,#fff1c2,#ffe08a)}.g5{background:linear-gradient(145deg,#efe6ff,#d8c8fb)}.g6{background:linear-gradient(145deg,#ffe8d6,#ffd1ac)}
+.vlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.vcard{display:block;text-decoration:none;color:#22315b;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(34,49,91,.12)}
+.vcard .th{position:relative;aspect-ratio:16/9;background:#dde}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .play{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(231,84,128,.92);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;padding-inline-start:2px}
+.vcard p{font-size:.78rem;font-weight:700;line-height:1.35;padding:7px 9px 9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+.slist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.slist .vcard .th{aspect-ratio:9/16}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:linear-gradient(145deg,#ff8fa3,#ffb703);color:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 4px 14px rgba(231,84,128,.35)}
+.cta img{width:62px;height:62px;border-radius:50%;border:3px solid #fff}
+.cta b{font-size:1.05rem}
+.cta span{font-size:.82rem;opacity:.95}
+.cta a{background:#fff;color:#e75480;font-weight:900;padding:9px 22px;border-radius:999px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.desk{display:none!important}
+.foot{margin-top:18px;font-size:.72rem;color:#7a6845;text-align:center;max-width:520px}
+@media (min-width:1100px){
+  .shell{grid-template-columns:270px minmax(400px,470px) 270px;justify-content:center;align-items:start}
+  .side{display:flex}
+  .mob{display:none!important}
+  .desk{display:block!important}
+  .cta.desk{display:flex!important}
+}
+
+@media(min-width:700px){.big .gcards{grid-template-columns:repeat(3,1fr)}.vlist{grid-template-columns:repeat(4,1fr)}.slist{grid-template-columns:repeat(4,1fr)}.cta{flex-direction:row;justify-content:center;gap:16px;flex-wrap:wrap}}
+</style>
+</head>
+<body data-game="">
+<div class="top">
+  <img src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <h1>ملعب <span>بيري وروزة</span></h1>
+  <a class="home" href="../">🏠 موقع بيري وروزة</a>
+</div>
+<p class="lead">اختار لعبة وابدأ. من غير تسجيل، ومن غير ما نحفظ أي حاجة عن اللاعب.</p>
+<div class="wrap">
+  <div class="blk big" id="g-games-a"></div>
+  <div class="cta" id="g-cta-a"></div>
+  <div class="blk" id="g-videos-a"></div>
+  <div class="blk" id="g-shorts-a"></div>
+  <p class="foot" style="margin:0 auto">الألعاب الجديدة بتنزل هنا أول بأول. الألعاب المكتوب عليها "قريبا" لسه تحت التجهيز.</p>
+</div>
+<script>
+var CHANNEL = 'https://www.youtube.com/@BeryWRosa';
+var AV = 'https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj';
+var GAMES = [
+  {id:'memory', n:'لعبة الذاكرة', ic:'🧠', c:'g1', href:'memory.html', live:true, d:'٥٠ مستوى وقلوب'},
+  {id:'merge', n:'دمج الأرقام', ic:'🔢', c:'g2', d:'قريبا'},
+  {id:'block', n:'لعبة البلوكات', ic:'🧱', c:'g3', d:'قريبا'},
+  {id:'runner', n:'لعبة الجري', ic:'🏃', c:'g4', d:'قريبا'},
+  {id:'jigsaw', n:'الصور المقطعة', ic:'🧩', c:'g5', d:'قريبا'},
+  {id:'coloring', n:'لعبة التلوين', ic:'🎨', c:'g6', d:'قريبا'}
+];
+var VIDEOS = [
+  ['bqiSY_9TuBU','نور نونو | حكاية قبل النوم عن الشجاعة'],
+  ['Xri2bdS1-V4','لولو القمر الصغير | حكاية قبل النوم'],
+  ['T-v7R7VQ5zY','غطاء الغيمة | حكاية قبل النوم عن الهدوء'],
+  ['LKvJU2ewyhA','١٣ لغز مع الحل | ألغاز للعيبة الأذكياء']
+];
+var SHORTS = [
+  ['2K4iRRY0GkE','الوحش اللي مكانش وحش'],
+  ['X5eFwm7CNGg','نونو الخايف من الضلمة'],
+  ['JzoNac_P2tc','لغز: مفاتيح بيض وسود'],
+  ['RRIGl2pBbYU','لغز: ليها سنان ومبتعضّش']
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function gamesHtml(here, cols){
+  var h = '<h3><i>🎮</i> ألعاب بيري وروزة</h3><div class="gcards">';
+  GAMES.forEach(function(g){
+    var cls = 'gcard ' + g.c + (g.live ? ' live' : ' soon') + (g.id===here ? ' here' : '');
+    var tag = g.id===here ? 'انت هنا' : (g.live ? 'العب' : 'قريبا');
+    var inner = '<span class="tag">'+tag+'</span><span class="ic">'+g.ic+'</span>'+esc(g.n)+'<small>'+esc(g.d)+'</small>';
+    h += (g.live && g.id!==here) ? '<a class="'+cls+'" href="'+g.href+'">'+inner+'</a>' : '<div class="'+cls+'">'+inner+'</div>';
+  });
+  return h + '</div>';
+}
+function videosHtml(){
+  var h = '<h3><i>▶️</i> آخر الفيديوهات</h3><div class="vlist">';
+  VIDEOS.forEach(function(v){
+    h += '<a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v[0]+'"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span class="play">▶</span></div><p>'+esc(v[1])+'</p></a>';
+  });
+  return h + '</div>';
+}
+function shortsHtml(){
+  var h = '<h3><i>⚡</i> آخر الشورتس</h3><div class="slist">';
+  SHORTS.forEach(function(v){
+    h += '<a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/'+v[0]+'"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span class="play">▶</span></div><p>'+esc(v[1])+'</p></a>';
+  });
+  return h + '</div>';
+}
+function ctaHtml(){
+  return '<img src="'+AV+'" alt="بيري وروزة"><b>قناة بيري وروزة على يوتيوب</b><span>حواديت قبل النوم وألغاز للأطفال، فيديو جديد كل يوم</span><a target="_blank" rel="noopener" href="'+CHANNEL+'?sub_confirmation=1">اشترك في القناة</a>';
+}
+function fill(id, html, cls){ var el=document.getElementById(id); if(el){ el.innerHTML = html; } }
+(function(){
+  var here = document.body.getAttribute('data-game') || '';
+  fill('g-games-a', gamesHtml(here));
+  fill('g-games-b', gamesHtml(here));
+  fill('g-videos-a', videosHtml());
+  fill('g-videos-b', videosHtml());
+  fill('g-shorts-a', shortsHtml());
+  fill('g-shorts-b', shortsHtml());
+  fill('g-cta-a', ctaHtml());
+  fill('g-cta-b', ctaHtml());
+})();
+</script>
+</body>
+</html>

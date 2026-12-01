@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>لعبة البلوكات | بيري وروزة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,#bfe9ff,#fff3c4);
+  min-height:100vh;color:#3b2a14;
+  display:flex;flex-direction:column;align-items:center;
+  padding:14px 10px 30px;
+}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hd .brandcol{display:flex;flex-direction:column;align-items:center;gap:2px}
+#hrow{display:flex;align-items:center;gap:10px;margin:-4px 0 12px;background:#fff;border-radius:999px;padding:5px 14px;box-shadow:0 2px 6px rgba(59,42,20,.12)}
+#hearts{display:flex;gap:4px}
+#hearts svg{width:24px;height:24px}
+#hearts svg.pop{animation:hpop .5s}
+@keyframes hpop{50%{transform:scale(1.5)}}
+#srow{margin-bottom:12px}
+.stat.top{border:2px solid #ffb703}
+.stat.top span{color:#22315b;max-width:90px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+#hcount{font-size:.78rem;font-weight:800;color:#7a6845;min-width:92px}
+.stat.low b{color:#d62828;animation:blink .6s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.player-pill{
+  display:none;align-items:center;gap:8px;margin-right:auto;
+  background:#fff;border:3px solid #ffb703;border-radius:999px;
+  padding:7px 18px;box-shadow:0 4px 14px rgba(231,84,128,.28);
+  transform:rotate(-2deg);animation:pillin .5s cubic-bezier(.4,1.6,.6,1);
+}
+@keyframes pillin{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-2deg);opacity:1}}
+.player-pill.show{display:flex}
+.player-pill svg{width:18px;height:18px;flex:none}
+.player-pill .who{font-size:.68rem;color:#7a6845;font-weight:700;line-height:1}
+.player-pill b{color:#e75480;font-size:1.05rem;font-weight:900;letter-spacing:.3px;line-height:1;
+  max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .star{width:44px;height:44px}
+.hd h1{font-size:1.35rem;color:#22315b}
+.hd h1 span{color:#e75480}
+.sub{color:#7a6845;font-size:.85rem;margin-bottom:12px;text-align:center}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:700;box-shadow:0 2px 6px rgba(59,42,20,.12)}
+.stat b{color:#e75480}
+.board{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  width:100%;max-width:420px;
+}
+.card{
+  aspect-ratio:1;perspective:600px;cursor:pointer;border:0;background:none;padding:0;
+  border-radius:16px;
+}
+.card .in{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,1.4,.6,1);
+}
+.card.flip .in{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(59,42,20,.18);
+}
+.face.back{
+  background:linear-gradient(135deg,#ff8fa3,#ffb703);
+  border:3px solid #fff;
+}
+.face.back img.back-logo{width:64%;height:64%;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+img.logo{border-radius:50%;object-fit:cover}
+.hd img.star{width:44px;height:44px;border:2px solid #ffb703}
+.overlay img.big-star{width:64px;height:64px;border:3px solid #ffb703}
+.face.front{transform:rotateY(180deg);border:3px solid #fff}
+.face.front svg{width:100%;height:100%}
+.card.matched{pointer-events:none}
+.card.matched .face.front{border-color:#35c4b5;box-shadow:0 0 0 3px #35c4b5,0 3px 10px rgba(53,196,181,.4)}
+.overlay{
+  display:none;position:fixed;inset:0;background:rgba(34,49,91,.55);
+  align-items:center;justify-content:center;z-index:20;padding:20px;
+}
+.overlay.open{display:flex}
+.overlay .box{
+  background:#fff;border-radius:24px;padding:28px 24px;text-align:center;
+  max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3);
+  animation:pop .4s cubic-bezier(.4,1.6,.6,1);
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.overlay .box .big-star{width:64px;height:64px;margin-bottom:8px}
+.overlay h2{color:#22315b;font-size:1.4rem;margin-bottom:6px}
+.overlay p{color:#7a6845;font-size:.95rem;margin-bottom:16px}
+.overlay input{
+  width:100%;border:2px solid #ffd166;border-radius:14px;padding:12px 14px;
+  font-size:1.05rem;font-family:inherit;text-align:center;color:#3b2a14;
+  margin-bottom:14px;outline:none;background:#fffdf5;
+}
+.overlay input:focus{border-color:#e75480}
+.overlay button{
+  background:#e75480;color:#fff;border:0;border-radius:999px;
+  padding:12px 30px;font-size:1rem;font-weight:700;cursor:pointer;
+  font-family:inherit;box-shadow:0 4px 12px rgba(231,84,128,.4);
+}
+.overlay button:active{transform:scale(.96)}
+.again{
+  margin-top:16px;background:#fff;color:#22315b;border:2px solid #22315b;
+  border-radius:999px;padding:9px 26px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.confetti{position:fixed;top:-10px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:380px){.board{gap:8px}.hd h1{font-size:1.15rem}}
+
+/* ---- hub / promo blocks (shared) ---- */
+.hublink{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#22315b;font-weight:800;font-size:.85rem;padding:7px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(34,49,91,.15);text-decoration:none;margin-bottom:10px;border:2px solid #ffd166}
+.hublink:hover{background:#fff7dc}
+.shell{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:1360px;margin:0 auto;gap:22px}
+.center{display:flex;flex-direction:column;align-items:center;min-width:0}
+.side{display:none;flex-direction:column;gap:14px}
+.below{width:100%;max-width:560px;margin:26px auto 0;display:flex;flex-direction:column;gap:22px}
+.blk{background:rgba(255,255,255,.78);border-radius:22px;padding:14px;box-shadow:0 4px 14px rgba(34,49,91,.1)}
+.blk h3{font-size:1.02rem;color:#22315b;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.blk h3 i{font-style:normal}
+.gcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 10px;border-radius:18px;text-decoration:none;color:#22315b;font-weight:800;font-size:.92rem;text-align:center;border:3px solid #fff;box-shadow:0 3px 10px rgba(34,49,91,.14);transition:transform .15s}
+.gcard .ic{font-size:2.1rem;line-height:1.1}
+.gcard small{font-weight:700;font-size:.72rem;color:#5b5440}
+.gcard.live:hover{transform:translateY(-3px) rotate(-1deg)}
+.gcard.soon{opacity:.8;cursor:default}
+.gcard .tag{position:absolute;top:-8px;inset-inline-start:8px;background:#22315b;color:#fff;font-size:.66rem;padding:2px 10px;border-radius:999px;font-weight:800}
+.gcard.live .tag{background:#35c4b5}
+.gcard.here{outline:3px dashed #e75480;outline-offset:2px}
+.g1{background:linear-gradient(145deg,#ffe0e9,#ffc2d4)}.g2{background:linear-gradient(145deg,#d9f2ff,#b6e3fb)}.g3{background:linear-gradient(145deg,#e4f8ec,#bdeccf)}
+.g4{background:linear-gradient(145deg,#fff1c2,#ffe08a)}.g5{background:linear-gradient(145deg,#efe6ff,#d8c8fb)}.g6{background:linear-gradient(145deg,#ffe8d6,#ffd1ac)}
+.vlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.vcard{display:block;text-decoration:none;color:#22315b;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(34,49,91,.12)}
+.vcard .th{position:relative;aspect-ratio:16/9;background:#dde}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .play{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(231,84,128,.92);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;padding-inline-start:2px}
+.vcard p{font-size:.78rem;font-weight:700;line-height:1.35;padding:7px 9px 9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+.slist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.slist .vcard .th{aspect-ratio:9/16}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:linear-gradient(145deg,#ff8fa3,#ffb703);color:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 4px 14px rgba(231,84,128,.35)}
+.cta img{width:62px;height:62px;border-radius:50%;border:3px solid #fff}
+.cta b{font-size:1.05rem}
+.cta span{font-size:.82rem;opacity:.95}
+.cta a{background:#fff;color:#e75480;font-weight:900;padding:9px 22px;border-radius:999px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.desk{display:none!important}
+.foot{margin-top:18px;font-size:.72rem;color:#7a6845;text-align:center;max-width:520px}
+@media (min-width:1100px){
+  .shell{grid-template-columns:270px minmax(400px,470px) 270px;justify-content:center;align-items:start}
+  .side{display:flex}
+  .mob{display:none!important}
+  .desk{display:block!important}
+  .cta.desk{display:flex!important}
+}
+
+.stage{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:10px;touch-action:manipulation}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sbtn{background:#fff;color:#22315b;border:2px solid #22315b;border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;font-family:inherit}
+.sbtn:active{transform:scale(.96)}
+
+#bgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(92vw,360px);aspect-ratio:1;background:#8aa6d6;padding:6px;border-radius:16px;box-shadow:0 4px 12px rgba(34,49,91,.28);touch-action:none}
+#bgrid i{background:rgba(255,255,255,.55);border-radius:6px;display:block}
+#bgrid i.f{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.4)}
+#bgrid i.ok{background:rgba(53,196,181,.55)}
+#bgrid i.no{background:rgba(230,57,70,.4)}
+#bgrid i.clr{animation:bclr .3s}
+@keyframes bclr{50%{transform:scale(1.2);filter:brightness(1.4)}}
+#tray{display:flex;gap:10px;justify-content:center;align-items:center;width:min(92vw,360px);min-height:112px;background:rgba(255,255,255,.7);border-radius:16px;padding:8px}
+.slot{flex:1;display:flex;align-items:center;justify-content:center;min-height:96px;touch-action:none;cursor:grab}
+.pc{display:grid;gap:2px;pointer-events:none}
+.pc i{display:block;border-radius:5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.4)}
+.slot.used{opacity:.15}
+.ghost{position:fixed;z-index:50;pointer-events:none;display:grid;gap:3px;opacity:.92;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.ghost i{display:block;border-radius:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.4)}
+</style>
+</head>
+<body data-game="block">
+<div class="shell">
+<aside class="side side-r">
+  <div class="blk" id="g-games-a"></div>
+</aside>
+<main class="center">
+<a class="hublink" href="./">🏠 كل الألعاب</a>
+<div class="hd">
+  <img class="star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <h1>لعبة <span>البلوكات</span></h1>
+  <div class="player-pill" id="player-pill"><span class="who">بيلعب دلوقتي</span><b id="player-name"></b></div>
+</div>
+<div class="sub" id="sub">اسحب القطع وحطها في الشبكة</div>
+<div class="stats">
+  <div class="stat lvl">المستوى: <b id="lvl">1</b> / <span id="lvlmax">1</span></div>
+  <div class="stat">التقدم: <b id="goal">0 / 150</b></div>
+</div>
+<div id="hrow"><div id="hearts"></div><div id="hcount"></div></div>
+<div class="stats" id="srow">
+  <div class="stat">النقاط: <b id="score">0</b></div>
+  <div class="stat top">🏆 الأعلى: <span id="top-name"></span> <b id="top">0</b></div>
+</div>
+<div class="stage" id="stage"><div id="bgrid"></div>
+<div id="tray"></div>
+<div class="btnrow"><button class="sbtn" id="brestart">ابدأ المستوى من الأول</button></div>
+</div>
+<div class="below">
+  <div class="blk mob" id="g-games-b"></div>
+  <div class="blk" id="g-videos-b"></div>
+  <div class="blk mob" id="g-shorts-b"></div>
+  <div class="cta mob" id="g-cta-b"></div>
+  <p class="foot">كل الفيديوهات على قناة بيري وروزة على يوتيوب. اللعبة ما بتحفظ أي بيانات عن اللاعب.</p>
+</div>
+</main>
+<aside class="side side-l">
+  <div class="cta desk" id="g-cta-a"></div>
+  <div class="blk desk" id="g-shorts-a"></div>
+</aside>
+</div>
+<div class="overlay open" id="start"><div class="box">
+  <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <h2>أهلا بيك في لعبة البلوكات!</h2>
+  <p>اكتب اسمك عشان نلعب ونحتفل بيك لما تكسب</p>
+  <input id="name-input" type="text" maxlength="20" placeholder="اسمك إيه؟" autocomplete="off">
+  <button id="start-btn">يلا نلعب</button>
+</div></div>
+<div class="overlay" id="win"><div class="box">
+  <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <h2 id="win-title">برافو عليك!</h2>
+  <p id="win-msg"></p>
+  <button id="play-again">العب تاني</button>
+</div></div>
+<script>
+var Z = {};
+(function(){
+var MAXH = 5, REGEN = 300000;
+var hearts = MAXH, nextAt = 0, lastHearts = MAXH, score = 0, best = 0, level = 0, mode = '', name = '', cfg = null;
+function $(i){ return document.getElementById(i); }
+Z.$ = $;
+var actx = null;
+Z.beep = function(f, d, type){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type||'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + d);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + d);
+  }catch(e){}
+};
+Z.good = function(){ Z.beep(660,.12); setTimeout(function(){Z.beep(880,.18);},110); };
+Z.bad = function(){ Z.beep(220,.15,'sawtooth'); };
+Z.tap = function(){ Z.beep(520,.07,'triangle'); };
+Z.shuffle = function(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
+function tickHearts(){
+  var now = Date.now();
+  while(hearts < MAXH && nextAt && now >= nextAt){ hearts++; nextAt = hearts < MAXH ? nextAt + REGEN : 0; }
+  if(hearts >= MAXH) nextAt = 0;
+}
+var HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.6-8-11.2C4 6.6 6.3 5 8.5 5c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2C17.7 5 20 6.6 20 9.8 20 15.4 12 21 12 21z" fill="FILL" stroke="STROKE" stroke-width="1.5"/></svg>';
+function renderScore(){
+  $('score').textContent = score;
+  $('top').textContent = best;
+  $('top-name').textContent = best ? (name || 'بطل') : '';
+}
+function renderHearts(){
+  if(!cfg || !cfg.hearts) return;
+  tickHearts();
+  var h = '';
+  for(var i=0;i<MAXH;i++) h += HEART.replace('FILL', i<hearts ? '#e63946' : '#e6e0d4').replace('STROKE', i<hearts ? '#b3202d' : '#c9bfa8');
+  var box = $('hearts'); box.innerHTML = h;
+  if(hearts > lastHearts && box.children[hearts-1]) box.children[hearts-1].classList.add('pop');
+  lastHearts = hearts;
+  var hc = $('hcount');
+  if(hearts < MAXH && nextAt){
+    var sec = Math.max(0, Math.ceil((nextAt - Date.now())/1000));
+    hc.textContent = 'قلب جديد بعد ' + Math.floor(sec/60) + ':' + ('0'+(sec%60)).slice(-2);
+  }else hc.textContent = 'القلوب كاملة';
+  if(mode==='lose' && $('win').classList.contains('open')) loseUi();
+}
+setInterval(renderHearts, 1000);
+function loseUi(){
+  var b = $('play-again');
+  if(hearts > 0){ b.disabled = false; b.style.opacity = 1; b.textContent = 'حاول تاني'; $('win-msg').textContent = 'معاك ' + hearts + ' قلوب. جاهز تحاول المستوى ' + (level+1) + ' تاني؟'; }
+  else { b.disabled = true; b.style.opacity = .5; b.textContent = 'استنى القلب الجاي'; $('win-msg').textContent = 'القلوب خلصت! ' + $('hcount').textContent; }
+}
+Z.level = function(){ return level; };
+Z.nm = function(){ return name || 'بطل'; };
+Z.addScore = function(n){ score += n; if(score > best) best = score; renderScore(); };
+Z.confetti = function(){
+  var colors=['#e75480','#ffb703','#35c4b5','#8b7cf6','#ff7a59'];
+  for(var i=0;i<40;i++){
+    var p=document.createElement('div'); p.className='confetti';
+    var s=6+Math.random()*8; p.style.width=s+'px'; p.style.height=s+'px';
+    p.style.left=Math.random()*100+'vw'; p.style.background=colors[i%colors.length];
+    p.style.borderRadius=Math.random()>.5?'50%':'3px';
+    p.style.animationDuration=(1.8+Math.random()*1.5)+'s';
+    document.body.appendChild(p); setTimeout(function(el){ el.remove(); }, 3400, p);
+  }
+};
+Z.win = function(title, msg, gain){
+  mode = 'win';
+  if(gain) Z.addScore(gain);
+  var last = level >= cfg.levels-1;
+  $('win-title').textContent = title;
+  $('win-msg').textContent = msg + (last ? ' ' + (cfg.lastMsg || 'خلصت كل المستويات!') : '');
+  var pb = $('play-again'); pb.disabled = false; pb.style.opacity = 1;
+  pb.textContent = last ? 'العب من الأول' : (cfg.nextLabel || 'المستوى التالي');
+  setTimeout(function(){ $('win').classList.add('open'); Z.beep(523,.2); setTimeout(function(){Z.beep(784,.25);},150); Z.confetti(); }, 450);
+};
+Z.lose = function(title, msg){
+  mode = 'lose';
+  if(cfg.hearts){
+    tickHearts();
+    if(hearts > 0){ if(hearts === MAXH) nextAt = Date.now() + REGEN; hearts--; }
+    renderHearts();
+  }
+  $('win-title').textContent = title;
+  $('win-msg').textContent = msg || '';
+  Z.bad();
+  setTimeout(function(){ $('win').classList.add('open'); if(cfg.hearts) loseUi(); else { var b=$('play-again'); b.disabled=false; b.style.opacity=1; b.textContent='حاول تاني'; } }, 400);
+};
+function setLevelUi(){ $('lvl').textContent = level+1; }
+function startGame(){
+  name = $('name-input').value.trim().slice(0,20); // page memory only: never stored, never sent
+  level = 0; hearts = MAXH; nextAt = 0; score = 0; best = 0;
+  if(name){ $('player-name').textContent = name; $('player-pill').classList.add('show'); }
+  $('start').classList.remove('open');
+  renderScore(); renderHearts(); setLevelUi();
+  Z.good();
+  cfg.build(level);
+}
+Z.init = function(c){
+  cfg = c;
+  if(!cfg.hearts){ $('hrow').style.display = 'none'; }
+  $('lvlmax').textContent = cfg.levels;
+  $('start-btn').addEventListener('click', startGame);
+  $('name-input').addEventListener('keydown', function(e){ if(e.key==='Enter') startGame(); });
+  $('play-again').addEventListener('click', function(){
+    if(mode === 'lose'){
+      if(cfg.hearts && hearts <= 0) return;
+      $('win').classList.remove('open'); cfg.build(level); return;
+    }
+    $('win').classList.remove('open');
+    level = (level >= cfg.levels-1) ? 0 : level+1;
+    setLevelUi(); cfg.build(level);
+  });
+  renderScore(); renderHearts();
+};
+})();
+
+
+var N = 8, board = [], pieces = [], levelScore = 0, goal = 150, dead = false;
+var SH = [
+ {c:'#e75480', s:[[0,0]]},
+ {c:'#ffb703', s:[[0,0],[0,1]]}, {c:'#ffb703', s:[[0,0],[1,0]]},
+ {c:'#35c4b5', s:[[0,0],[0,1],[0,2]]}, {c:'#35c4b5', s:[[0,0],[1,0],[2,0]]},
+ {c:'#8b7cf6', s:[[0,0],[0,1],[1,0],[1,1]]},
+ {c:'#4f8cf0', s:[[0,0],[1,0],[1,1]]}, {c:'#4f8cf0', s:[[0,0],[0,1],[1,0]]}, {c:'#4f8cf0', s:[[0,1],[1,0],[1,1]]}, {c:'#4f8cf0', s:[[0,0],[0,1],[1,1]]},
+ {c:'#ff7a59', s:[[0,0],[0,1],[0,2],[0,3]]}, {c:'#ff7a59', s:[[0,0],[1,0],[2,0],[3,0]]},
+ {c:'#2a9d5c', s:[[0,0],[1,0],[2,0],[2,1]]}, {c:'#2a9d5c', s:[[0,0],[0,1],[0,2],[1,0]]},
+ {c:'#c74bb0', s:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]]}
+];
+var gridEl = Z.$('bgrid'), trayEl = Z.$('tray');
+function dims(s){ var h=0,w=0; s.forEach(function(p){ if(p[0]+1>h)h=p[0]+1; if(p[1]+1>w)w=p[1]+1; }); return [h,w]; }
+function cellsEl(){ return gridEl.children; }
+function buildGrid(){
+  gridEl.innerHTML=''; board=[];
+  for(var r=0;r<N;r++){ board.push([]); for(var c=0;c<N;c++){ board[r].push(null); gridEl.appendChild(document.createElement('i')); } }
+}
+function paint(){
+  var cs = cellsEl();
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+    var el = cs[r*N+c], v = board[r][c];
+    el.className = v ? 'f' : ''; el.style.background = v || '';
+  }
+}
+function fits(s, r0, c0){
+  for(var i=0;i<s.length;i++){
+    var r=r0+s[i][0], c=c0+s[i][1];
+    if(r<0||c<0||r>=N||c>=N||board[r][c]) return false;
+  }
+  return true;
+}
+function anyFit(s){ for(var r=0;r<N;r++)for(var c=0;c<N;c++) if(fits(s,r,c)) return true; return false; }
+function pick(){
+  // bias toward pieces that fit so a run is not a pure dead end
+  var tries = 0, p;
+  do { p = SH[Math.floor(Math.random()*SH.length)]; tries++; } while(tries < 12 && !anyFit(p.s) );
+  if(Z.level() < 3 && p.s.length >= 6 && Math.random() < .7) p = SH[3];
+  return p;
+}
+function fillTray(){
+  pieces = [pick(), pick(), pick()].map(function(p){ return {p:p, used:false}; });
+  trayEl.innerHTML='';
+  pieces.forEach(function(o, i){
+    var slot = document.createElement('div'); slot.className='slot'; slot._i = i;
+    var d = dims(o.p.s), pc = document.createElement('div'); pc.className='pc';
+    var cell = d[0]>=4||d[1]>=4 ? 17 : 22;
+    pc.style.gridTemplateColumns = 'repeat('+d[1]+','+cell+'px)'; pc.style.gridTemplateRows = 'repeat('+d[0]+','+cell+'px)';
+    for(var r=0;r<d[0];r++)for(var c=0;c<d[1];c++){
+      var it = document.createElement('i');
+      var on = o.p.s.some(function(q){ return q[0]===r&&q[1]===c; });
+      if(on) it.style.background = o.p.c; else it.style.visibility='hidden';
+      pc.appendChild(it);
+    }
+    slot.appendChild(pc); trayEl.appendChild(slot);
+    slot.addEventListener('pointerdown', function(e){ startDrag(e, i, slot); });
+  });
+}
+var drag = null;
+function startDrag(e, i, slot){
+  if(dead || pieces[i].used || Z.$('start').classList.contains('open') || Z.$('win').classList.contains('open')) return;
+  e.preventDefault();
+  var o = pieces[i], d = dims(o.p.s);
+  var g = gridEl.getBoundingClientRect(), cell = (g.width - 12 - 3*(N-1))/N + 3;
+  var gh = document.createElement('div'); gh.className='ghost';
+  gh.style.gridTemplateColumns='repeat('+d[1]+','+(cell-3)+'px)'; gh.style.gridTemplateRows='repeat('+d[0]+','+(cell-3)+'px)';
+  for(var r=0;r<d[0];r++)for(var c=0;c<d[1];c++){
+    var it=document.createElement('i');
+    if(o.p.s.some(function(q){return q[0]===r&&q[1]===c;})) it.style.background=o.p.c; else it.style.visibility='hidden';
+    gh.appendChild(it);
+  }
+  document.body.appendChild(gh);
+  drag = {i:i, gh:gh, d:d, cell:cell, slot:slot, tgt:null};
+  slot.style.opacity = .35;
+  moveDrag(e);
+  window.addEventListener('pointermove', moveDrag);
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  Z.tap();
+}
+function target(e){
+  var g = gridEl.getBoundingClientRect(), cell = drag.cell;
+  var left = e.clientX - (drag.d[1]*cell)/2, top = e.clientY - drag.d[0]*cell - 46;
+  drag.gh.style.left = left+'px'; drag.gh.style.top = top+'px';
+  var c = Math.round((left - g.left - 6)/cell), r = Math.round((top - g.top - 6)/cell);
+  return [r,c];
+}
+function clearPrev(){ var cs=cellsEl(); for(var k=0;k<cs.length;k++){ cs[k].classList.remove('ok','no'); } }
+function moveDrag(e){
+  if(!drag) return;
+  var t = target(e); clearPrev(); drag.tgt = null;
+  var s = pieces[drag.i].p.s, ok = fits(s, t[0], t[1]), cs = cellsEl();
+  var inside = s.every(function(q){ var r=t[0]+q[0], c=t[1]+q[1]; return r>=0&&c>=0&&r<N&&c<N; });
+  if(inside){
+    s.forEach(function(q){ cs[(t[0]+q[0])*N+t[1]+q[1]].classList.add(ok?'ok':'no'); });
+    if(ok) drag.tgt = t;
+  }
+}
+function endDrag(){
+  window.removeEventListener('pointermove', moveDrag);
+  window.removeEventListener('pointerup', endDrag);
+  window.removeEventListener('pointercancel', endDrag);
+  if(!drag) return;
+  var d = drag; drag = null; clearPrev(); d.gh.remove(); d.slot.style.opacity = '';
+  if(d.tgt) place(d.i, d.tgt[0], d.tgt[1]); else Z.bad();
+}
+function place(i, r0, c0){
+  var o = pieces[i], s = o.p.s;
+  s.forEach(function(q){ board[r0+q[0]][c0+q[1]] = o.p.c; });
+  o.used = true; trayEl.children[i].classList.add('used');
+  var gain = s.length, rows = [], cols = [], r, c;
+  for(r=0;r<N;r++) if(board[r].every(function(v){return v;})) rows.push(r);
+  for(c=0;c<N;c++){ var full = true; for(r=0;r<N;r++) if(!board[r][c]) full = false; if(full) cols.push(c); }
+  var n = rows.length + cols.length, cs = cellsEl();
+  paint();
+  if(n){
+    rows.forEach(function(r){ for(var k=0;k<N;k++) cs[r*N+k].classList.add('clr'); });
+    cols.forEach(function(c){ for(var k=0;k<N;k++) cs[k*N+c].classList.add('clr'); });
+    rows.forEach(function(r){ for(var k=0;k<N;k++) board[r][k] = null; });
+    cols.forEach(function(c){ for(var k=0;k<N;k++) board[k][c] = null; });
+    gain += n*10*n;
+    Z.good();
+    setTimeout(paint, 260);
+  } else Z.beep(440,.08,'triangle');
+  levelScore += gain; Z.addScore(gain); upd();
+  if(levelScore >= goal){ dead = true; Z.win('برافو يا ' + Z.nm() + '! وصلت ' + goal + ' نقطة', 'كملت المستوى ' + (Z.level()+1) + '.', 0); return; }
+  if(pieces.every(function(p){return p.used;})) fillTray();
+  var rest = pieces.filter(function(p){return !p.used;});
+  if(!rest.some(function(p){ return anyFit(p.p.s); })){ dead = true; Z.lose('مفيش مكان تاني يا ' + Z.nm() + '! خسرت قلب', 'القطع ما بقتش تدخل في الشبكة.'); }
+}
+function upd(){ Z.$('goal').textContent = Math.min(levelScore,goal) + ' / ' + goal; }
+function build(l){
+  goal = 150 + 120*l; levelScore = 0; dead = false;
+  Z.$('sub').textContent = 'اسحب القطعة وحطها في الشبكة. املا صف أو عمود كامل وهيتمسح!';
+  buildGrid(); paint(); fillTray(); upd();
+}
+Z.$('brestart').addEventListener('click', function(){ if(!Z.$('start').classList.contains('open')) build(Z.level()); });
+Z.init({ levels: 10, hearts: true, lastMsg: 'إنت بطل البلوكات!', build: build });
+
+</script>
+<script src="games.js"></script>
+<script>
+var CHANNEL = 'https://www.youtube.com/@BeryWRosa';
+var AV = 'https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj';
+var VIDEOS = [
+  ['bqiSY_9TuBU','نور نونو | حكاية قبل النوم عن الشجاعة'],
+  ['Xri2bdS1-V4','لولو القمر الصغير | حكاية قبل النوم'],
+  ['T-v7R7VQ5zY','غطاء الغيمة | حكاية قبل النوم عن الهدوء'],
+  ['LKvJU2ewyhA','١٣ لغز مع الحل | ألغاز للعيبة الأذكياء']
+];
+var SHORTS = [
+  ['2K4iRRY0GkE','الوحش اللي مكانش وحش'],
+  ['X5eFwm7CNGg','نونو الخايف من الضلمة'],
+  ['JzoNac_P2tc','لغز: مفاتيح بيض وسود'],
+  ['RRIGl2pBbYU','لغز: ليها سنان ومبتعضّش']
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function gamesHtml(here, cols){
+  var h = '<h3><i>🎮</i> ألعاب بيري وروزة</h3><div class="gcards">';
+  GAMES.forEach(function(g){
+    var cls = 'gcard ' + g.c + (g.live ? ' live' : ' soon') + (g.id===here ? ' here' : '');
+    var tag = g.id===here ? 'انت هنا' : (g.live ? 'العب' : 'قريبا');
+    var inner = '<span class="tag">'+tag+'</span><span class="ic">'+g.ic+'</span>'+esc(g.n)+'<small>'+esc(g.d)+'</small>';
+    h += (g.live && g.id!==here) ? '<a class="'+cls+'" href="'+g.href+'">'+inner+'</a>' : '<div class="'+cls+'">'+inner+'</div>';
+  });
+  return h + '</div>';
+}
+function videosHtml(){
+  var h = '<h3><i>▶️</i> آخر الفيديوهات</h3><div class="vlist">';
+  VIDEOS.forEach(function(v){
+    h += '<a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v[0]+'"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span class="play">▶</span></div><p>'+esc(v[1])+'</p></a>';
+  });
+  return h + '</div>';
+}
+function shortsHtml(){
+  var h = '<h3><i>⚡</i> آخر الشورتس</h3><div class="slist">';
+  SHORTS.forEach(function(v){
+    h += '<a class="vcard" target="_blank" rel="noopener" href="https://www.youtube.com/shorts/'+v[0]+'"><div class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span class="play">▶</span></div><p>'+esc(v[1])+'</p></a>';
+  });
+  return h + '</div>';
+}
+function ctaHtml(){
+  return '<img src="'+AV+'" alt="بيري وروزة"><b>قناة بيري وروزة على يوتيوب</b><span>حواديت قبل النوم وألغاز للأطفال، فيديو جديد كل يوم</span><a target="_blank" rel="noopener" href="'+CHANNEL+'?sub_confirmation=1">اشترك في القناة</a>';
+}
+function fill(id, html, cls){ var el=document.getElementById(id); if(el){ el.innerHTML = html; } }
+(function(){
+  var here = document.body.getAttribute('data-game') || '';
+  fill('g-games-a', gamesHtml(here));
+  fill('g-games-b', gamesHtml(here));
+  fill('g-videos-a', videosHtml());
+  fill('g-videos-b', videosHtml());
+  fill('g-shorts-a', shortsHtml());
+  fill('g-shorts-b', shortsHtml());
+  fill('g-cta-a', ctaHtml());
+  fill('g-cta-b', ctaHtml());
+})();
+</script>
+<div style="clear:both;padding:10px 0 20px"><p class="asfour-credit" dir="ltr" style="text-align:center;margin:16px auto;padding:6px 12px;font:600 .85rem/1.4 system-ui,sans-serif;opacity:.9">Made by <a href="https://asfourelgnena.github.io/asfourstudio/" style="color:inherit;text-decoration:underline">Asfour Studio</a></p>
+</div>
+</body>
+</html>

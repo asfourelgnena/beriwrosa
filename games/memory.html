@@ -14,6 +14,8 @@ body{
   padding:14px 10px 30px;
 }
 .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hd .brandcol{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hd .pname{font-size:.72rem;font-weight:800;color:#22315b;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1em}
 .hd .star{width:44px;height:44px}
 .hd h1{font-size:1.35rem;color:#22315b}
 .hd h1 span{color:#e75480}
@@ -90,7 +92,7 @@ img.logo{border-radius:50%;object-fit:cover}
 <body>
 
 <div class="hd">
-  <img class="star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <div class="brandcol"><img class="star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة"><div class="pname" id="player-label"></div></div>
   <h1>لعبة <span>الذاكرة</span></h1>
 </div>
 <div class="sub">افتح كارتين ودور على الصورتين المتشابهتين</div>
@@ -253,6 +255,7 @@ function confetti(){
 function startGame(){
   var v = document.getElementById('name-input').value.trim();
   playerName = v.slice(0, 20); // memory only
+  document.getElementById('player-label').textContent = playerName;
   startEl.classList.remove('open');
   build();
   sndMatch();

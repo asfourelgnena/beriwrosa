@@ -252,6 +252,12 @@ footer small{opacity:.75}
 .art-nav{border-top:2px solid #EFE3CB;color:#5b5448}
 .art-nav a{color:var(--coral)}
 .crumb{color:#5b5448}.crumb a{color:var(--coral)}
+
+/* visit counter badge (once per visitor per day) */
+.vcb{display:inline-flex;align-items:stretch;vertical-align:middle;border-radius:4px;overflow:hidden;height:20px;font:11px/20px Verdana,Geneva,DejaVu Sans,sans-serif;direction:ltr}
+.vcb[hidden]{display:none}
+.vcb .vcb-l{background:#22315b;color:#fff;padding:0 6px;font-weight:700;letter-spacing:.2px}
+.vcb .vcb-n{background:#35c4b5;color:#fff;padding:0 7px;min-width:26px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -402,7 +408,7 @@ footer small{opacity:.75}
   </div>
   <div class="counter">
     <span>عدد الزيارات:</span>
-    <img src="https://hits.sh/asfourelgnena.github.io/beriwrosa.svg?label=%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA&color=35c4b5&labelColor=22315b" alt="عداد الزيارات" loading="lazy">
+    <span class="vcb" id="vcb" hidden><span class="vcb-l">زيارات</span><span class="vcb-n" id="vcb-n">0</span></span>
   </div>
   <small>© 2026 بيري وروزة. كل الحقوق محفوظة. صُنع بحب للأطفال.</small>
 <p class="asfour-credit" dir="ltr" style="text-align:center;margin:16px auto;padding:6px 12px;font:600 .85rem/1.4 system-ui,sans-serif;opacity:.9">Made by <a href="https://asfourelgnena.github.io/asfourstudio/" style="color:inherit;text-decoration:underline">Asfour Studio</a></p>
@@ -410,6 +416,27 @@ footer small{opacity:.75}
 <script>
 (function(){var b=document.getElementById('top')||document.getElementById('toTop')||document.getElementById('top-btn');
 if(b){window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>420)});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});}})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('vcb'),num=document.getElementById('vcb-n');
+  if(!box||!num||!window.fetch){return}
+  var KEY='vc_day_beriwrosa';
+  function f(n){try{return Number(n).toLocaleString('ar-EG')}catch(e){return String(n)}}
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  var t=today(),seen=null;
+  try{seen=localStorage.getItem(KEY)}catch(e){}
+  var url='https://abacus.jasoncameron.dev/'+(seen===t?'get':'hit')+'/beriwrosa/visits';
+  fetch(url,{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||typeof d.value!=='number'||!isFinite(d.value)){return}
+      num.textContent=f(d.value);
+      box.hidden=false;
+      if(seen!==t){try{localStorage.setItem(KEY,t)}catch(e){}}
+    })
+    .catch(function(){});
+})();
 </script>
 </body>
 </html>

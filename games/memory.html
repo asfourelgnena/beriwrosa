@@ -164,7 +164,7 @@ img.logo{border-radius:50%;object-fit:cover}
 <a class="hublink" href="./">🏠 كل الألعاب</a>
 
 <div class="hd">
-  <img class="star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+  <img class="star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="برى و روزة">
   <h1>لعبة <span>الذاكرة</span></h1>
   <div class="player-pill" id="player-pill">
     <span class="who">بيلعب دلوقتي</span>
@@ -194,7 +194,7 @@ img.logo{border-radius:50%;object-fit:cover}
   <div class="blk" id="g-videos-b"></div>
   <div class="blk mob" id="g-shorts-b"></div>
   <div class="cta mob" id="g-cta-b"></div>
-  <p class="foot">كل الفيديوهات على قناة بيري وروزة على يوتيوب. اللعبة ما بتحفظ أي بيانات عن اللاعب.</p>
+  <p class="foot">كل الفيديوهات على قناة برى و روزة على يوتيوب. اللعبة ما بتحفظ أي بيانات عن اللاعب.</p>
 </div>
 </main>
 <aside class="side side-l">
@@ -208,7 +208,7 @@ img.logo{border-radius:50%;object-fit:cover}
 <!-- start overlay: ask the player's name (kept only in this page's memory) -->
 <div class="overlay open" id="start">
   <div class="box">
-    <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+    <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="برى و روزة">
     <h2>أهلا بيك في لعبة الذاكرة!</h2>
     <p>اكتب اسمك عشان نلعب ونحتفل بيك لما تكسب</p>
     <input id="name-input" type="text" maxlength="20" placeholder="اسمك إيه؟" autocomplete="off">
@@ -219,7 +219,7 @@ img.logo{border-radius:50%;object-fit:cover}
 <!-- win overlay -->
 <div class="overlay" id="win">
   <div class="box">
-    <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
+    <img class="big-star logo" src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="برى و روزة">
     <h2 id="win-title">برافو عليك!</h2>
     <p id="win-msg">خلصت اللعبة</p>
     <button id="play-again">العب تاني</button>
@@ -512,7 +512,7 @@ var SHORTS = [
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function gamesHtml(here, cols){
-  var h = '<h3><i>🎮</i> ألعاب بيري وروزة</h3><div class="gcards">';
+  var h = '<h3><i>🎮</i> ألعاب برى و روزة</h3><div class="gcards">';
   GAMES.forEach(function(g){
     var cls = 'gcard ' + g.c + (g.live ? ' live' : ' soon') + (g.id===here ? ' here' : '');
     var tag = g.id===here ? 'انت هنا' : (g.live ? 'العب' : 'قريبا');
@@ -536,7 +536,7 @@ function shortsHtml(){
   return h + '</div>';
 }
 function ctaHtml(){
-  return '<img src="'+AV+'" alt="بيري وروزة"><b>قناة بيري وروزة على يوتيوب</b><span>حواديت قبل النوم وألغاز للأطفال، فيديو جديد كل يوم</span><a target="_blank" rel="noopener" href="'+CHANNEL+'?sub_confirmation=1">اشترك في القناة</a>';
+  return '<img src="'+AV+'" alt="برى و روزة"><b>قناة برى و روزة على يوتيوب</b><span>حواديت قبل النوم وألغاز للأطفال، فيديو جديد كل يوم</span><a target="_blank" rel="noopener" href="'+CHANNEL+'?sub_confirmation=1">اشترك في القناة</a>';
 }
 function fill(id, html, cls){ var el=document.getElementById(id); if(el){ el.innerHTML = html; } }
 (function(){

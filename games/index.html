@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ملعب بيري وروزة | ألعاب للأطفال</title>
-<meta name="description" content="ألعاب بسيطة وآمنة للأطفال من قناة بيري وروزة. من غير تسجيل ومن غير ما نحفظ أي بيانات.">
+<title>ملعب برى و روزة | ألعاب للأطفال</title>
+<meta name="description" content="ألعاب بسيطة وآمنة للأطفال من قناة برى و روزة. من غير تسجيل ومن غير ما نحفظ أي بيانات.">
 <link rel="icon" href="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -67,9 +67,9 @@ body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(1
 </head>
 <body data-game="">
 <div class="top">
-  <img src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="بيري وروزة">
-  <h1>ملعب <span>بيري وروزة</span></h1>
-  <a class="home" href="../">🏠 موقع بيري وروزة</a>
+  <img src="https://yt3.googleusercontent.com/RMAKnSA3ey5YOOlyudq-Ro1-1q40g--6almeN2M78WkNFZeAYLXrarZCNdhJpZ-fjBrMuI50uF4=s900-c-k-c0x00ffffff-no-rj" alt="برى و روزة">
+  <h1>ملعب <span>برى و روزة</span></h1>
+  <a class="home" href="../">🏠 موقع برى و روزة</a>
 </div>
 <p class="lead">اختار لعبة وابدأ. من غير تسجيل، ومن غير ما نحفظ أي حاجة عن اللاعب.</p>
 <div class="wrap">
@@ -97,7 +97,7 @@ var SHORTS = [
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function gamesHtml(here, cols){
-  var h = '<h3><i>🎮</i> ألعاب بيري وروزة</h3><div class="gcards">';
+  var h = '<h3><i>🎮</i> ألعاب برى و روزة</h3><div class="gcards">';
   GAMES.forEach(function(g){
     var cls = 'gcard ' + g.c + (g.live ? ' live' : ' soon') + (g.id===here ? ' here' : '');
     var tag = g.id===here ? 'انت هنا' : (g.live ? 'العب' : 'قريبا');
@@ -121,7 +121,7 @@ function shortsHtml(){
   return h + '</div>';
 }
 function ctaHtml(){
-  return '<img src="'+AV+'" alt="بيري وروزة"><b>قناة بيري وروزة على يوتيوب</b><span>حواديت قبل النوم وألغاز للأطفال، فيديو جديد كل يوم</span><a target="_blank" rel="noopener" href="'+CHANNEL+'?sub_confirmation=1">اشترك في القناة</a>';
+  return '<img src="'+AV+'" alt="برى و روزة"><b>قناة برى و روزة على يوتيوب</b><span>حواديت قبل النوم وألغاز للأطفال، فيديو جديد كل يوم</span><a target="_blank" rel="noopener" href="'+CHANNEL+'?sub_confirmation=1">اشترك في القناة</a>';
 }
 function fill(id, html, cls){ var el=document.getElementById(id); if(el){ el.innerHTML = html; } }
 (function(){
